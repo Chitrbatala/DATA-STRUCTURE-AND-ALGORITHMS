@@ -1,0 +1,30 @@
+import java.util.*;
+
+class Solution {
+    public int minHedgeTrim(int[][] hedge, int S) {
+        int n = hedge.length;
+
+        int[] h = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            h[i] = hedge[i][0];
+        }
+
+        for (int i = 1; i < n; i++) {
+            h[i] = Math.min(h[i], h[i - 1] + S);
+        }
+
+        for (int i = n - 2; i >= 0; i--) {
+            h[i] = Math.min(h[i], h[i + 1] + S);
+        }
+
+        int total = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (hedge[i][1] == 1 && h[i] < hedge[i][0]) return -1;
+            total += hedge[i][0] - h[i];
+        }
+
+        return total;
+    }
+}
