@@ -1,20 +1,45 @@
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
-        HashMap<String, List<String>> map = new HashMap<>();
+        if (strs == null || strs.length == 0) {
+            return new ArrayList<>();
+        }
+
+        Map<String, List<String>> map = new HashMap<>();
 
         for (String str : strs) {
-            char[] arr = str.toCharArray();
+            String frequencyString = getFrequencyString(str);
 
-            Arrays.sort(arr);
-            String key = new String(arr);
-            map.putIfAbsent(key, new ArrayList<>());
-
-            map.get(key).add(str);
+            if (map.containsKey(frequencyString)) {
+                map.get(frequencyString).add(str);
+            } else {
+                // create a new list
+                List<String> strList = new ArrayList<>();
+                strList.add(str);
+                map.put(frequencyString, strList);
+            }
         }
+
         return new ArrayList<>(map.values());
     }
-}
+    private String getFrequencyString(String str) {
+        int[] freq = new int[26];
 
+        for (char c : str.toCharArray()) {
+            freq[c - 'a']++;
+        }
+
+        // Start creating the frequency string
+        StringBuilder sb = new StringBuilder();
+        char ch = 'a';
+
+        for (int i : freq) {
+            sb.append(ch);
+            sb.append(i);
+            ch++;
+        }
+        return sb.toString();
+    }
+}
         // int n = strs.length;
 
         // boolean[] visited = new boolean[n];
