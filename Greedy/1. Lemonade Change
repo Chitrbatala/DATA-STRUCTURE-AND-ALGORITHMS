@@ -1,0 +1,33 @@
+class Solution {
+    public boolean lemonadeChange(int[] bills) {
+        int n = bills.length;
+        if (bills[0] != 5) return false;
+
+        int fdollar = 1;
+        int tdollar = 0;
+
+        for (int i = 1; i < n; i++) {
+            if (bills[i] == 5) fdollar++;
+
+            if (bills[i] == 10) {
+                tdollar++;
+                if (fdollar == 0) {
+                    return false;
+                } else {
+                    fdollar--;
+                }
+            }
+            if (bills[i] == 20) {
+                if (fdollar > 0 && tdollar > 0) {
+                    fdollar--;
+                    tdollar--;
+                } else if (fdollar >= 3) {
+                    fdollar -= 3;
+                } else {
+                    return false;
+                }
+            } 
+        }
+        return true;
+    }
+}
