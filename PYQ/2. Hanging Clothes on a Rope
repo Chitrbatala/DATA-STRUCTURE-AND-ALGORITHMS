@@ -1,0 +1,29 @@
+
+class Solution {
+    public int maxHangingClothes(int[] clothes, int L, int P) {
+        // Write your solution here
+        Arrays.sort(clothes);
+
+        int l = 0;
+        int h = Math.min(clothes.length, P - 1);
+
+        int ans = 0;
+
+        while (l <= h) {
+            int mid = l + (h - l) / 2;
+
+            long sum = 0;
+
+            for (int i = 0; i < mid; i++) {
+                sum += clothes[i];
+            }
+            if (sum <= L) {
+                ans = mid;
+                l = mid + 1;
+            } else {
+                h = mid - 1;
+            }
+        }
+        return ans;
+    }
+}
