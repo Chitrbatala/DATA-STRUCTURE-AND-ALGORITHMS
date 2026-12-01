@@ -1,0 +1,16 @@
+class Solution {
+    public int minSubarraySum(int[] arr) {
+        // code here
+        int n = arr.length;
+        
+        int minVal = arr[0];
+        int currMin = arr[0];
+        
+        for (int i = 1; i < n; i++) {
+            currMin = Math.min(arr[i], currMin + arr[i]);
+            minVal = Math.min(minVal, currMin);
+        }
+        
+        return minVal;
+    }
+}
