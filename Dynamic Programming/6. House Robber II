@@ -2,108 +2,106 @@ class Solution {
     public int rob(int[] nums) {
         int n = nums.length;
 
-        if (n == 1) {
-            return nums[0];
+        if (n == 1) return nums[0];
+
+        int ans1 = solve(nums, 1, n - 1);
+        int ans2 = solve(nums, 0, n - 2);
+
+        return Math.max(ans1, ans2);
+    }
+
+    private int solve(int[] nums, int start, int end) {
+
+        int[] dp = new int[nums.length];
+
+        dp[start] = nums[start];
+
+        for (int i = start + 1; i <= end; i++) {
+
+            int pick = nums[i];
+
+            if (i > start + 1) {
+                pick = nums[i] + dp[i - 2];
+            }
+
+            int notPick = dp[i - 1];
+
+            dp[i] = Math.max(pick, notPick);
         }
 
-        int[] dp1 = new int[n + 1];
-        int[] dp2 = new int[n];
-
-        dp1[n] = 0;
-        dp1[n - 1] = nums[n - 1];
-
-        dp2[n - 1] = 0;
-        dp2[n - 2] = nums[n - 2];
-
-        for (int i = n - 2; i >= 0; i--) {
-            int rob = nums[i] + dp1[i + 2];
-            int skip = dp1[i + 1];
-            dp1[i] = Math.max(rob, skip);
-        }
-
-        for (int i = n - 3; i >= 0; i--) {
-            int rob = nums[i] + dp2[i + 2];
-            int skip = dp2[i + 1];
-            dp2[i] = Math.max(rob, skip);
-        }
-
-        return Math.max(dp1[1], dp2[0]);
+        return dp[end];
     }
 }
 
-                // TOP DOWN APPROACH
+
+// class Solution {
+//     public int rob(int[] nums) {
+//         int n = nums.length;
+
+//         if (n == 1) return nums[0];
+
+//         int[] dp1 = new int[n];
+//         int[] dp2 = new int[n];
+
+//         Arrays.fill(dp1, -1);
+//         Arrays.fill(dp2, -1);
+
+//         int ans1 = skipFirst(nums, n - 1, dp1);
+//         int ans2 = skipLast(nums, n - 2, dp2);
+
+//         return Math.max(ans1, ans2);
+//     }
+
+//     // Skip first house
+//     private int skipFirst(int[] nums, int i, int[] dp) {
+//         if (i < 1) return 0;
+
+//         if (dp[i] != -1) return dp[i];
+
+//         int pick = nums[i] + skipFirst(nums, i - 2, dp);
+//         int notPick = skipFirst(nums, i - 1, dp);
+
+//         return dp[i] = Math.max(pick, notPick);
+//     }
+
+//     // Skip last house
+//     private int skipLast(int[] nums, int i, int[] dp) {
+//         if (i < 0) return 0;
+
+//         if (dp[i] != -1) return dp[i];
+
+//         int pick = nums[i] + skipLast(nums, i - 2, dp);
+//         int notPick = skipLast(nums, i - 1, dp);
+
+//         return dp[i] = Math.max(pick, notPick);
+//     }
+// }
+
     //     int n = nums.length;
-    //     if (n == 1) {
-    //         return nums[0];
-    //     }
 
-    //     int[] dp1 = new int[n + 1];
-    //     Arrays.fill(dp1, -1);
-    //     int[] dp2 = new int[n + 1];
-    //     Arrays.fill(dp2, -1);
+    //     if (n == 1) return nums[0];
 
-    //     int skipF = skipFirst(1, nums, dp1);
-    //     int skipL = skipLast(0, nums, dp2);
+    //     int ans1 = skipFirst(nums, n - 1);
+    //     int ans2 = skipLast(nums, n - 2);
 
-    //     return Math.max(skipF, skipL);
+    //     return Math.max(ans1, ans2);
     // }
-    // private int skipFirst(int i, int[] nums, int[] dp1) {
-    //     if (i >= nums.length) {
-    //         return 0;
-    //     }
 
-    //     if (dp1[i] != -1) {
-    //         return dp1[i];
-    //     }
-    //     int rob = nums[i] + skipFirst(i + 2, nums, dp1);
-    //     int skip = skipFirst(i + 1, nums, dp1);
+    // // Skip first house: start from index 1
+    // private int skipFirst(int[] nums, int i) {
+    //     if (i < 1) return 0;
 
-    //     dp1[i] = Math.max(rob, skip);
-    //     return dp1[i];
+    //     int pick = nums[i] + skipFirst(nums, i - 2);
+    //     int notPick = skipFirst(nums, i - 1);
+
+    //     return Math.max(pick, notPick);
     // }
-    // private int skipLast(int i, int[] nums, int[] dp2) {
-    //     if (i >= nums.length - 1) {
-    //         return 0;
-    //     }
 
-    //     if (dp2[i] != -1) {
-    //         return dp2[i];
-    //     }
-    //     int rob = nums[i] + skipLast(i + 2, nums, dp2);
-    //     int skip = skipLast(i + 1, nums, dp2);
+    // // Skip last house: start from index 0
+    // private int skipLast(int[] nums, int i) {
+    //     if (i < 0) return 0;
 
-    //     dp2[i] = Math.max(rob, skip);
-    //     return dp2[i];
+    //     int pick = nums[i] + skipLast(nums, i - 2);
+    //     int notPick = skipLast(nums, i - 1);
 
-            // RECURRSIVE APPROACH
-//  if (nums.length == 1) {
-//             return nums[0];
-//         }
-
-//         int max1 = skipFirst(nums, 1);
-//         int max2 = skipLast(nums, 0);
-
-//         int ans = Math.max(max1, max2);
-//         return ans;
-//     }
-
-//     private int skipFirst(int[] nums, int i) {
-//         if (i >= nums.length) {
-//             return 0;
-//         }
-
-//         int rob = nums[i] + skipFirst(nums, i + 2);
-//         int skip = skipFirst(nums, i + 1);
-
-//         return Math.max(rob, skip);
-//     }
-
-//     private int skipLast(int[] nums, int i) {
-//         if (i >= nums.length - 1) {
-//             return 0;
-//         }
-
-//         int rob = nums[i] + skipLast(nums, i + 2);
-//         int skip = skipLast(nums, i + 1);
-
-//         return Math.max(rob, skip);
+    //     return Math.max(pick, notPick);
