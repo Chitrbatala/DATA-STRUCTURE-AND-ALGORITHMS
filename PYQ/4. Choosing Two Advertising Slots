@@ -1,0 +1,51 @@
+
+class Solution {
+    public int broadcastAdSlots(int[] a, int L, int G) {
+        // Write your solution here
+        int n = a.length;
+
+        if (2 * L + G > n) return -1;
+
+        int[] prefix = new int[n + 1];
+
+        for (int i = 0; i < n; i++) {
+            prefix[i + 1] = prefix[i] + a[i];
+        }
+
+        int[] left = new int[n];
+
+        int minPrefix = Integer.MAX_VALUE;
+        int bestLeft = Integer.MIN_VALUE;
+
+        for (int i = L - 1; i < n; i++) {
+            minPrefix = Math.min(minPrefix, prefix[i - L + 1]);
+
+            int curr = prefix[i + 1] - minPrefix;
+            bestLeft = Math.max(bestLeft, curr);
+            left[i] = bestLeft;
+        }
+
+        int[] right = new int[n];
+
+        int maxPrefix = Integer.MIN_VALUE;
+        int bestRight = Integer.MIN_VALUE;
+
+        for (int i = n - L; i >= 0; i--) {
+            maxPrefix = Math.max(maxPrefix, prefix[i + L]);
+
+            int curr = maxPrefix - prefix[i];
+
+            bestRight = Math.max(curr, bestRight);
+            right[i] = bestRight;
+        }
+
+        int ans = Integer.MIN_VALUE;
+
+        for (int i = L - 1; i + G + 1 <= n - L; i++) {
+            int total = left[i] + right[i + G + 1];
+            ans = Math.max(total, ans);
+        }
+
+        return ans;
+    }
+}
