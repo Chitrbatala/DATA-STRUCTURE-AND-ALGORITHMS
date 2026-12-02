@@ -1,0 +1,27 @@
+class Solution {
+    public int minPastryCost(int[] prices, int K, int R) {
+        // Write your solution here
+        int[] p = prices.clone();
+        Arrays.sort(p);
+
+        int half = 0;
+        int full = 0;
+
+        for (int i = R; i < R + K; i++) {
+            half += p[i] / 2;
+        }
+
+        int best = half;
+
+        for (int i = 1; i <= K; i++) {
+            full += p[i - 1];
+            half -= p[R + i - 1] / 2;
+
+            int total = full + half;
+
+            best = Math.min(best, total);
+        }
+
+        return best;
+    }
+}
