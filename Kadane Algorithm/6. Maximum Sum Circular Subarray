@@ -1,0 +1,44 @@
+class Solution {
+    public int maxSubarraySumCircular(int[] nums) {
+        int n = nums.length;
+        int maximumSum = maxSub(nums);
+        if (maximumSum < 0) return maximumSum;
+
+        int minimumSum = minSub(nums);
+
+        int totalSum = 0;
+        for (int i = 0; i < n; i++) {
+            totalSum += nums[i];
+        }
+
+        int ans = Math.max(maximumSum, totalSum - minimumSum);
+        return ans;
+    }
+    private int maxSub(int[] nums) {
+        int n = nums.length;
+
+        int maxS = nums[0];
+        int currMax = nums[0];
+
+        for (int i = 1; i < n; i++) {
+            currMax = Math.max(nums[i], nums[i] + currMax);
+            maxS = Math.max(currMax, maxS);
+        }
+
+        return maxS;
+    }
+
+    private int minSub(int[] nums) {
+        int n = nums.length;
+
+        int minS = nums[0];
+        int currMin = nums[0];
+
+        for (int i = 1; i < n; i++) {
+            currMin = Math.min(nums[i], nums[i] + currMin);
+            minS = Math.min(currMin, minS);
+        }
+
+        return minS;
+    }
+}
