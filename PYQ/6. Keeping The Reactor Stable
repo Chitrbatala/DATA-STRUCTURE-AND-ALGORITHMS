@@ -1,0 +1,30 @@
+class Solution {
+    public int minStabilizers(int[][] modules, int T) {
+        // Write your solution here
+        int n = modules.length;
+        int totalStrain = 0;
+
+        Queue<Integer> q = new PriorityQueue<>(Collections.reverseOrder());
+
+        int count = 0;
+
+        for (int i = 0; i < n; i++) {
+            int currStrain = modules[i][0];
+            int currStabilizer = modules[i][1];
+
+            q.offer(currStabilizer);
+            totalStrain += currStrain;
+
+            while (totalStrain > T) {
+                if (q.isEmpty()) {
+                    return -1;
+                }
+                totalStrain = totalStrain - q.poll();
+                count++;
+            }
+        }
+
+        return count;
+
+    }
+}
