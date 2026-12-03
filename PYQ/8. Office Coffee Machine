@@ -1,0 +1,25 @@
+
+class Solution {
+    public int coffeeMachineQueue(int[] cups, int B) {
+        // Write your solution here
+        int n = cups.length;
+
+        int i = 0;
+        int cup = 0;
+
+        while (true) {
+            int index = i % n;
+
+            int currVal = cups[index];
+
+            if (currVal > B) {
+                break;
+            } else {
+                cup++;
+                B = B - currVal;
+            }
+            i++;
+        }
+        return cup;
+    }
+}
