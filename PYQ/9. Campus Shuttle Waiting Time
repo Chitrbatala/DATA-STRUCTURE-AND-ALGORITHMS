@@ -1,0 +1,92 @@
+import java.util.*;
+
+class Solution {
+
+    public int campusShuttleWaitingTime(int[] arrivals, int buses, int capacity) {
+
+        int n = arrivals.length;
+
+        // Check whether all students can be accommodated
+        if ((long) n > (long) buses * capacity) {
+            return -1;
+        }
+
+        Arrays.sort(arrivals);
+
+        int l = 0;
+        int h = maximum(arrivals) - minimum(arrivals);
+
+        int ans = -1;
+
+        while (l <= h) {
+
+            int mid = l + (h - l) / 2;
+
+            if (maxWaitingTime(arrivals, mid, buses, capacity)) {
+                ans = mid;
+                h = mid - 1;
+            } else {
+                l = mid + 1;
+            }
+        }
+
+        return ans;
+    }
+
+    private int maximum(int[] nums) {
+        int maxi = 0;
+
+        for (int num : nums) {
+            maxi = Math.max(maxi, num);
+        }
+
+        return maxi;
+    }
+
+    private int minimum(int[] nums) {
+        int mini = Integer.MAX_VALUE;
+
+        for (int num : nums) {
+            mini = Math.min(mini, num);
+        }
+
+        return mini;
+    }
+
+    private boolean maxWaitingTime(int[] arrivals, int mid,
+                                   int buses, int capacity) {
+
+        int n = arrivals.length;
+        int i = 0;
+        int usedBuses = 0;
+
+        while (i < n) {
+
+            // Earliest arrival in this bus
+            int firstArrival = arrivals[i];
+
+            // Maximum allowed departure time
+            long deadline = (long) firstArrival + mid;
+
+            int count = 0;
+
+            // Board students while capacity and deadline permit
+            while (i < n &&
+                   count < capacity &&
+                   arrivals[i] <= deadline) {
+
+                count++;
+                i++;
+            }
+
+            usedBuses++;
+
+            // Too many buses required
+            if (usedBuses > buses) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
