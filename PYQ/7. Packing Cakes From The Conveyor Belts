@@ -1,0 +1,65 @@
+
+class Solution {
+
+    public int maxCakeValue(int[][] cakes, int K) {
+
+        int n = cakes.length;
+
+        int[][][] dp = new int[n][3][K + 1];
+
+        for (int[][] matrix : dp) {
+            for (int[] row : matrix) {
+                Arrays.fill(row, -1);
+            }
+        }
+
+        return solve(n - 1, -1, 0, cakes, K, dp);
+    }
+
+    private int solve(int i, int nextColor, int count,
+                      int[][] cakes, int K, int[][][] dp) {
+
+        if (i < 0) {
+            return 0;
+        }
+
+        int colorIndex = nextColor + 1;
+
+        if (dp[i][colorIndex][count] != -1) {
+            return dp[i][colorIndex][count];
+        }
+
+        // Not Take
+        int notTake = solve(i - 1, nextColor, count,
+                            cakes, K, dp);
+
+        // Take
+        int take = 0;
+
+        int currColor = cakes[i][0];
+        int currValue = cakes[i][1];
+
+        if (nextColor == -1) {
+
+            take = currValue +
+                   solve(i - 1, currColor, 0, cakes, K, dp);
+
+        } else if (currColor == nextColor) {
+
+            if (count + 1 <= K) {
+                take = currValue +
+                       solve(i - 1, currColor, count + 1,
+                             cakes, K, dp);
+            }
+
+        } else {
+
+            take = currValue +
+                   solve(i - 1, currColor, count,
+                         cakes, K, dp);
+        }
+
+        return dp[i][colorIndex][count] =
+               Math.max(take, notTake);
+    }
+}
