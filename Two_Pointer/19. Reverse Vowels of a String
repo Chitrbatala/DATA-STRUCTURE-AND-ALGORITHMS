@@ -1,0 +1,32 @@
+class Solution {
+    public String reverseVowels(String s) {
+        char[] arr = s.toCharArray();
+        int n = arr.length;
+
+        int l = 0;
+        int h = n - 1;
+
+        while (l < h) {
+            char low = arr[l];
+            char high = arr[h];
+
+            if (!isVowel(low)) {
+                l++;
+            } else if (!isVowel(high)) {
+                h--;
+            } else {
+                char temp = arr[l];
+                arr[l] = arr[h];
+                arr[h] = temp;
+                l++;
+                h--;
+            }
+        }
+        return new String(arr);
+    }
+    private boolean isVowel(Character ch) {
+        return ch == 'a' || ch == 'A' || ch == 'e' || ch == 'E' ||
+        ch == 'i' || ch == 'I' || ch == 'o' || ch == 'O' ||
+        ch == 'u' || ch == 'U';
+    }
+}
