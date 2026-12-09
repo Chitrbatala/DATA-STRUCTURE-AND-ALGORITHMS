@@ -1,0 +1,59 @@
+class Solution {
+    public int[][] mergeArrays(int[][] nums1, int[][] nums2) {
+        int n = nums1.length;
+        int m = nums2.length;
+
+        int[][] ans = new int[n + m][2];
+        int k = 0;
+
+        int i = 0;
+        int j = 0;
+
+        while (i < n && j < m) {
+            int id1 = nums1[i][0];
+            int val1 = nums1[i][1];
+
+            int id2 = nums2[j][0];
+            int val2 = nums2[j][1];
+
+            if (id1 == id2) {
+                int val = val1 + val2;
+                ans[k][0] = id1;
+                ans[k][1] = val;
+                i++;
+                j++;
+                k++;
+            } else if (id1 < id2) {
+                ans[k][0] = id1;
+                ans[k][1] = val1;
+                i++;
+                k++;
+            } else {
+                ans[k][0] = id2;
+                ans[k][1] = val2;
+                j++;
+                k++;
+            }
+        }
+
+        if (j == m && i < n) {
+            while (i < n) {
+                ans[k][0] = nums1[i][0];
+                ans[k][1] = nums1[i][1];
+                i++;
+                k++;
+            }
+        }
+
+        if (i == n && j < m) {
+            while (j < m) {
+                ans[k][0] = nums2[j][0];
+                ans[k][1] = nums2[j][1];
+                j++;
+                k++;
+            }
+        }
+
+        return Arrays.copyOf(ans, k);
+    }
+}
