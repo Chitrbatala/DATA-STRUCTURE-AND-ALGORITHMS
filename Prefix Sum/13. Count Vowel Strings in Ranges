@@ -1,0 +1,120 @@
+class Solution {
+    public int[] vowelStrings(String[] words, int[][] queries) {
+        int[] arr = new int[words.length];
+        int pos = 0;
+
+        int count = 0;
+        for (String word : words) {
+            if (vowel(word)) {
+                count++;
+            }
+            arr[pos++] = count;
+        }
+
+        int[] ans = new int[queries.length];
+
+        for (int i = 0; i < queries.length; i++) {
+            int s = queries[i][0];
+            int e = queries[i][1];
+
+            if (s == 0) {
+                ans[i] = arr[e];
+            } else {
+                ans[i] = arr[e] - arr[s - 1];
+            }
+        }
+
+        return ans;
+    }
+    private boolean vowel(String word) {
+        int n = word.length();
+        int i = 0;
+        int j = n - 1;
+
+        char f = word.charAt(i);
+        char l = word.charAt(j);
+
+        if (f != 'a' && f != 'e' && f != 'i' && f != 'o' && f != 'u') return false;
+        if (l != 'a' && l != 'e' && l != 'i' && l != 'o' && l != 'u') return false;
+
+        return true;
+    }
+}
+
+
+    //     int n = queries.length;
+    //     int[] ans = new int[n];
+
+    //     int[] wordss = new int[words.length];
+    //     int pos = 0;
+
+    //     for (String word : words) {
+    //         if (vowel(word)) {
+    //             wordss[pos++] = 1;
+    //         } else {
+    //             wordss[pos++] = 0;
+    //         }
+    //     }
+
+    //     for (int i = 0; i < n; i++) {
+    //         int s = queries[i][0];
+    //         int e = queries[i][1];
+
+    //         ans[i] = solve(s, e, 0, wordss);
+    //     }
+
+    //     return ans;
+    // }
+    // private boolean vowel(String word) {
+    //     int n = word.length();
+    //     int i = 0;
+    //     int j = n - 1;
+
+    //     char f = word.charAt(i);
+    //     char l = word.charAt(j);
+
+    //     if (f != 'a' && f != 'e' && f != 'i' && f != 'o' && f != 'u') return false;
+    //     if (l != 'a' && l != 'e' && l != 'i' && l != 'o' && l != 'u') return false;
+
+    //     return true;
+    // }
+    // private int solve(int s, int e, int sum, int[] wordss) {
+    //     for (int i = s; i <= e; i++) {
+    //         sum += wordss[i];
+    //     }
+    //     return sum;
+    // }
+
+    //     int n = queries.length;
+    //     int[] ans = new int[n];
+
+    //     for (int i = 0; i < n; i++) {
+    //         int s = queries[i][0];
+    //         int e = queries[i][1];
+
+    //         int count = 0;
+
+    //         for (int j = s; j <= e; j++) {
+    //             String word = words[j];
+
+    //             if (vowel(word)) {
+    //                 count++;
+    //             }
+    //         }
+    //         ans[i] = count;
+    //     }
+
+    //     return ans;
+    // }
+    // private boolean vowel(String word) {
+    //     int n = word.length();
+    //     int i = 0;
+    //     int j = n - 1;
+
+    //     char f = word.charAt(i);
+    //     char l = word.charAt(j);
+
+    //     if (f != 'a' && f != 'e' && f != 'i' && f != 'o' && f != 'u') return false;
+    //     if (l != 'a' && l != 'e' && l != 'i' && l != 'o' && l != 'u') return false;
+
+    //     return true;
