@@ -1,0 +1,23 @@
+private static int solve(int n) {
+        int maxi = Integer.MIN_VALUE;
+        int ans = -1;
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) {
+                int curr = i;
+                if (curr > 9) {
+                    int sum = 0;
+                    while (curr >= 1) {
+                        sum = sum + curr % 10;
+                        curr /= 10;
+                    }
+                    curr = sum;
+                }
+                if (curr > maxi) {
+                    maxi = curr;
+                    ans = i;
+                }
+            }
+        }
+        return ans;
+    }
+}
