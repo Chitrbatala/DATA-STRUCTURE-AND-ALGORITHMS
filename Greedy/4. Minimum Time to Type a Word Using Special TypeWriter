@@ -1,0 +1,18 @@
+class Solution {
+    public int minTimeToType(String word) {
+        char curr = 'a';
+        int points = 0;
+
+        for (char ch : word.toCharArray()) {
+            char target = ch;
+            int distance = Math.abs(curr - target);
+            int minDistance = Math.min(distance, 26 - distance);
+
+            points += minDistance + 1;
+
+            curr = target;
+        }
+
+        return points;
+    }
+}
