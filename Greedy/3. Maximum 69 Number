@@ -1,0 +1,20 @@
+class Solution {
+    public int maximum69Number (int num) {
+        StringBuilder sb = new StringBuilder(String.valueOf(num));
+
+        int maxi = num;
+
+        for (int i = 0; i < sb.length(); i++) {
+            if (sb.charAt(i) == '6') {
+                sb.setCharAt(i, '9');
+                int curr = Integer.parseInt(sb.toString());
+
+                maxi = Math.max(maxi, curr);
+
+                sb.setCharAt(i, '6');
+            }
+        }
+
+        return maxi;
+    }
+}
